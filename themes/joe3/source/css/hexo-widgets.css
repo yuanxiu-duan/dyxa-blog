@@ -181,3 +181,38 @@ html[data-mode="dark"] .joe_detail .link-requirement .joe-message {
 html[data-mode="dark"] .joe_detail .link-requirement .joe-message__title {
   color: #e5eaf3;
 }
+
+/* 全站访问/访客统计：数据来自本站 Pages Function 与 D1 */
+.joe_footer .site-stats {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 0 5px;
+  color: var(--minor, #909399);
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.6;
+  white-space: nowrap;
+}
+
+.joe_footer .site-stats[hidden] {
+  display: none;
+}
+
+.joe_footer .site-stats__icon {
+  flex: 0 0 auto;
+  width: 16px;
+  height: 16px;
+  margin-right: 6px;
+  color: var(--theme, #fb6c28);
+}
+
+.joe_footer .site-stats__num {
+  color: var(--title, #333);
+  font-weight: 600;
+}
+
+.joe_footer .site-stats__sep {
+  margin: 0 7px;
+  color: var(--seat, #c0c4cc);
+}

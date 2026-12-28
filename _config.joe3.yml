@@ -111,6 +111,7 @@ home:
 
 footer:
   since: "2021"
+  stats: true
   icp: ""
   icp_link: ""
   police: ""

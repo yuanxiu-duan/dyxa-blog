@@ -133,3 +133,6 @@ var hasMermaid = page.content && /class=["']mermaid["']/.test(page.content);
 <% if (pjaxEnabled) { %>
 <script src="<%= url_for('/js/pjax.js') %>"></script>
 <% } %>
+<% if (theme.footer && theme.footer.stats === true) { %>
+<script src="<%= url_for('/js/site-stats.js') %>"></script>
+<% } %>

@@ -6,6 +6,17 @@ var year = new Date().getFullYear();
 <footer class="joe_footer">
   <div class="joe_container central">
     <div class="item">
+      <% if (footer.stats === true) { %>
+      <div class="site-stats" id="site-stats" hidden role="group" aria-label="全站访问统计">
+        <svg class="site-stats__icon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false">
+          <path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+          <circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="1.8"/>
+        </svg>
+        <span>总访问 <span class="site-stats__num" data-site-stats="pv">—</span></span>
+        <span class="site-stats__sep" aria-hidden="true">·</span>
+        <span>总访客 <span class="site-stats__num" data-site-stats="uv">—</span></span>
+      </div>
+      <% } %>
       © <%= since %> - <%= year %>
       <a href="<%= url_for('/') %>"><%= config.title %></a>
       <% if (footer.icp) { %>
