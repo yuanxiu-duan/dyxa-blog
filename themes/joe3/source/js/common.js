@@ -617,6 +617,8 @@ const commonContext = {
 		const isTagCloud = type === 'tag';
 		const cloudElementId = isTagCloud ? 'tags-3d' : 'categories-3d';
 		const listClass = isTagCloud ? '.tags-cloud-list' : '.categories-cloud-list';
+		const cloudElement = document.getElementById(cloudElementId);
+		const listElement = $(listClass);
 		const entries = [];
 		const colors = [
 			"#F8D800", "#0396FF", "#EA5455", "#7367F0",
@@ -637,20 +639,35 @@ const commonContext = {
 			return Math.floor(Math.random() * (max - min + 1)) + min;
 		};
 
-		ThemeConfig[`${type}_cloud_type`] = document.getElementById(cloudElementId) ? '3d' : 'list';
+		ThemeConfig[`${type}_cloud_type`] = cloudElement ? '3d' : 'list';
 		ThemeConfig[`enable_${type}_cloud`] = document.querySelector('.joe_aside__item.tags-cloud') !== null;
 
 		if (
-			Joe.isMobile ||
 			!ThemeConfig[`enable_${type}_cloud`] ||
 			ThemeConfig[`${type}_cloud_type`] !== "3d" ||
-			!$(listClass).length
+			!cloudElement ||
+			!listElement.length
 		) return;
 
+		const restoreStaticList = () => {
+			listElement.show();
+			$(cloudElement).hide();
+		};
+
+		if (Joe.isMobile) {
+			restoreStaticList();
+			return;
+		}
+
+		const baseUrl = String(ThemeConfig.BASE_RES_URL || "/").replace(/\/+$/, "");
 		$.getScript(
-			`${ThemeConfig.BASE_RES_URL}/assets/lib/3dtag/3dtag.min.js`,
+			`${baseUrl}/lib/3dtag/3dtag.min.js`,
 			(_res) => {
-				$(listClass + ' a').each((i, item) => {
+				if (typeof $.fn.svg3DTagCloud !== "function") {
+					restoreStaticList();
+					return;
+				}
+				listElement.find('a').each((i, item) => {
 					entries.push({
 						label: $(item).attr("data-label"),
 						url: $(item).attr("data-url"),
@@ -660,22 +677,28 @@ const commonContext = {
 					});
 				});
 
-				$(`#${cloudElementId}`).svg3DTagCloud({
-					entries,
-					width: 250,
-					height: 250,
-					radius: "65%",
-					radiusMin: 75,
-					bgDraw: false,
-					fov: 800,
-					speed: 0.5,
-					fontWeight: 500,
-				});
+				try {
+					$(cloudElement).svg3DTagCloud({
+						entries,
+						width: 250,
+						height: 250,
+						radius: "65%",
+						radiusMin: 75,
+						bgDraw: false,
+						fov: 800,
+						speed: 0.5,
+						fontWeight: 500,
+					});
+				} catch (err) {
+					console.error("3D tag cloud initialization failed:", err);
+					restoreStaticList();
+					return;
+				}
 
-				$(listClass).remove();
+				listElement.remove();
 				$(`#${cloudElementId} .empty`).remove();
 			}
-		);
+		).fail(() => restoreStaticList());
 	},
 
 	/* 初始化3D标签云 */

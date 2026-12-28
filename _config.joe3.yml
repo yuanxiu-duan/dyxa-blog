@@ -1,6 +1,9 @@
 # Joe3 主题站点配置（覆盖 themes/joe3/_config.yml）
 # 该文件会公开在仓库里，不要写入任何密钥。
 
+# 浏览器标签页图标，与侧栏头像分开配置
+favicon: /upload/favicon-butterfly.png
+
 menu:
   - name: 首页
     path: /

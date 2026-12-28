@@ -9,8 +9,9 @@ var pjaxConf = theme.pjax || {};
 // 默认：开了音乐就开 PJAX（跨页不断播）；可在配置里显式关掉
 var pjaxEnabled = pjaxConf.enable === true || (pjaxConf.enable !== false && musicOn);
 %>
-<% var favicon = (theme.author && theme.author.avatar) || '/img/avatar.jpg'; %>
+<% var favicon = theme.favicon || (theme.author && theme.author.avatar) || '/img/avatar.jpg'; %>
 <link rel="icon" href="<%= url_for(favicon) %>">
+<link rel="apple-touch-icon" href="<%= url_for(favicon) %>">
 <% var fontsConf = (theme.style && theme.style.fonts) || {}; %>
 <% if (fontsConf.enable !== false) { %>
 <link rel="preload" href="<%= url_for('/fonts/hina-mincho-japanese-400-normal.woff2') %>" as="font" type="font/woff2" crossorigin>

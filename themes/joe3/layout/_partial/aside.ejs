@@ -148,7 +148,7 @@ var compact = typeof compact !== 'undefined' && compact;
         <a class="tags_more" href="<%= url_for('/tags/') %>">更多<i class="joe-font joe-icon-more-right"></i></a>
       </div>
       <div class="joe_aside__item-contain">
-        <div class="tags-cloud-list static">
+        <div class="tags-cloud-list static" style="display:none">
           <% site.tags.sort('length', -1).limit(tagLimit).each(function(tag) { %>
             <a
               data-label="<%= tag.name %>"
@@ -157,6 +157,9 @@ var compact = typeof compact !== 'undefined' && compact;
               title="<%= tag.name %>"
             ><%= tag.name %></a>
           <% }) %>
+        </div>
+        <div id="tags-3d">
+          <div class="empty">加载中…</div>
         </div>
       </div>
     </section>
