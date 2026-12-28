@@ -216,3 +216,49 @@ html[data-mode="dark"] .joe_detail .link-requirement .joe-message__title {
   margin: 0 7px;
   color: var(--seat, #c0c4cc);
 }
+
+/* 文章标题下的日期 / 字数 / 阅读时间 */
+.joe_detail__header:has(.joe_detail__meta) .joe_detail__title {
+  margin-bottom: 8px;
+}
+
+.joe_detail__header .joe_detail__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  row-gap: 4px;
+  margin: 0 auto 24px;
+  padding: 0 12px;
+  color: var(--minor, #909399);
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.7;
+}
+
+.joe_detail__header .joe_detail__meta > * {
+  display: inline-flex;
+  align-items: center;
+  white-space: nowrap;
+}
+
+.joe_detail__header .joe_detail__meta > * + *::before {
+  content: "";
+  width: 3px;
+  height: 3px;
+  margin: 0 10px;
+  border-radius: 50%;
+  background: var(--classD, #dcdfe6);
+}
+
+@media (max-width: 768px) {
+  .joe_detail__header .joe_detail__meta {
+    margin-bottom: 20px;
+    padding: 0;
+    font-size: 12px;
+  }
+
+  .joe_detail__header .joe_detail__meta > * + *::before {
+    margin: 0 7px;
+  }
+}
