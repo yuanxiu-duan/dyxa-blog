@@ -1,9 +1,8 @@
 # 元修的个人博客
 
 由原来的 Halo 站点迁移而来的静态博客：**Hexo 7 + Joe3 主题 + GitHub 仓库 + Cloudflare Pages**。
-
-- 线上预览：<https://dyxa-blog.pages.dev>
-- 目标正式域名：<https://blog.dyxa.top>（腾讯 EdgeOne 加速，由站长在 EdgeOne 侧指向上面的 Pages 地址）
+ 
+- 域名：<https://blog.dyxa.top>
 - 文章：84 篇；样式：Joe3（保留首页左栏、橙色导航、友链页与文章卡片等原站外观）
 
 ## 日常写作
