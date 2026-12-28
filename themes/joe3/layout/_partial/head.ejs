@@ -50,7 +50,7 @@ var pjaxEnabled = pjaxConf.enable === true || (pjaxConf.enable !== false && musi
 <link rel="stylesheet" href="<%= url_for('/css/min/post.min.css') %>">
 <link rel="stylesheet" href="<%= url_for('/css/hexo-highlight.css') %>">
 <% } %>
-<link rel="stylesheet" href="<%= url_for('/css/hexo-widgets.css') %>">
+<link rel="stylesheet" href="<%= url_for('/css/hexo-widgets.css') %>?v=<%= joe_asset_version('css/hexo-widgets.css') %>">
 <% if (theme.effects && theme.effects.stars && theme.effects.stars.enable !== false) { %>
 <link rel="stylesheet" href="<%= url_for('/css/hexo-stars.css') %>">
 <% } %>
