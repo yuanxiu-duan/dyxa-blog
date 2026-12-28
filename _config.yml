@@ -1,0 +1,114 @@
+# Hexo 站点配置
+# 文档: https://hexo.io/zh-cn/docs/configuration
+
+title: 七月流火·八月未央
+subtitle: ''
+description: 七月流火·八月未央
+keywords:
+author: 元修
+language: zh-CN
+timezone: Asia/Shanghai
+
+url: https://blog.dyxa.top
+root: /
+permalink: archives/:slug/
+permalink_defaults:
+pretty_urls:
+  trailing_index: false
+  trailing_html: false
+
+source_dir: source
+public_dir: public
+tag_dir: tags
+archive_dir: archives
+category_dir: categories
+code_dir: downloads/code
+i18n_dir: :lang
+skip_render:
+
+new_post_name: :title.md
+default_layout: post
+titlecase: false
+external_link:
+  enable: true
+  field: site
+  exclude:
+filename_case: 0
+render_drafts: false
+post_asset_folder: false
+relative_link: false
+future: false
+highlight:
+  enable: true
+  line_number: true
+  auto_detect: false
+  tab_replace: ''
+  wrap: true
+  hljs: false
+prismjs:
+  enable: false
+  preprocess: true
+  line_number: true
+  tab_replace: ''
+
+index_generator:
+  path: ''
+  per_page: 10
+  order_by: -date
+
+default_category: 默认分类
+category_map:
+  EdgeOne: edgeone
+  插件: cha-jian
+  vpn: vpn
+  openlist: openlist
+  docker: docker
+  nas: nas
+  python开发: pythonkai-fa
+  windows运维: windowsyun-wei
+  数据库运维: shu-ju-ku-yun-wei
+  JAVA开发: javakai-fa
+  前端开发: qian-duan-kai-fa
+  linux运维: linux
+  默认分类: default
+tag_map:
+  EdgeOne: edgeone
+  缓存: huancun
+  TLS: tls
+  CDN: cdn
+  排查: paicha
+  vscode: vscode
+  oss: oss
+  openlist: openlist
+  easytier: easytier
+  存储: cun-chu
+  运维: yunwei
+  支付宝支付: zhi-fu-bao-zhi-fu
+  springboot: springboot
+  nas: nas
+  杂项: za-xiang
+  VUE: vue
+  FTP: ftp
+  达梦数据库: da-meng-shu-ju-ku
+  redis: redis
+  supervisord: supervisord
+  minio: minio
+  node: node
+  mysql: mysql
+  uniapp: uniapp
+  微信支付: wei-xin-zhi-fu
+  gitlab: gitlab
+  webdav: webdav
+  nginx: nginx
+  doris: doris
+  RuoYi架构: ruoyi架构
+
+per_page: 10
+pagination_dir: page
+
+theme: joe3
+
+feed:
+  type: atom
+  path: atom.xml
+  limit: 20

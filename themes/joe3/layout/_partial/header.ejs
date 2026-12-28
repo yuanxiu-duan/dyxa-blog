@@ -1,0 +1,225 @@
+<%
+var navbar = theme.navbar || {};
+var authorConfig = theme.author || {};
+var logoSrc = navbar.logo || authorConfig.avatar || '/img/avatar.jpg';
+var logoRadius = navbar.logo_radius != null ? navbar.logo_radius : '50%';
+var showLogo = navbar.show_logo !== false;
+var brandSrc = navbar.brand || navbar.title_logo || '';
+var brandHeight = navbar.brand_height || '34px';
+var brandMaxWidth = navbar.brand_max_width || '240px';
+var pagesConfig = theme.pages || {};
+
+function isPageEnabled(key) {
+  var conf = pagesConfig[key];
+  if (!conf || typeof conf !== 'object') return true;
+  return conf.enable !== false;
+}
+
+function pathLooksLike(path, key) {
+  if (!path || typeof path !== 'string') return false;
+  return path.indexOf('/' + key) !== -1 || path === key || path === '/' + key + '/';
+}
+
+function normalizeMenu(menu) {
+  var items = [];
+  if (!menu) return items;
+
+  function normalizeChildren(children) {
+    var result = [];
+    if (!Array.isArray(children)) return result;
+    children.forEach(function (child) {
+      if (!child || child.enable === false) return;
+      var childName = child.name || child.title || child.label;
+      var childPath = child.path || child.url || child.link;
+      if (!childName || !childPath) return;
+      result.push({
+        name: childName,
+        path: childPath,
+        icon: child.icon || '',
+        target: child.target || '',
+        children: normalizeChildren(child.children)
+      });
+    });
+    return result;
+  }
+
+  if (Array.isArray(menu)) {
+    menu.forEach(function (item) {
+      if (!item || item.enable === false) return;
+      var name = item.name || item.title || item.label;
+      var path = item.path || item.url || item.link || '/';
+      if (!name) return;
+      if (pathLooksLike(path, 'moments') && !isPageEnabled('moments')) return;
+      if (pathLooksLike(path, 'links') && !isPageEnabled('links')) return;
+      if (pathLooksLike(path, 'about') && !isPageEnabled('about')) return;
+      items.push({
+        name: name,
+        path: path,
+        icon: item.icon || '',
+        target: item.target || '',
+        children: normalizeChildren(item.children)
+      });
+    });
+    return items;
+  }
+
+  Object.keys(menu).forEach(function (key) {
+    var value = menu[key];
+    if (value == null) return;
+
+    if (typeof value === 'object') {
+      if (value.enable === false) return;
+      var objName = value.name || value.title || value.label || key;
+      var objPath = value.path || value.url || value.link || '/';
+      if (pathLooksLike(objPath, 'moments') && !isPageEnabled('moments')) return;
+      if (pathLooksLike(objPath, 'links') && !isPageEnabled('links')) return;
+      if (pathLooksLike(objPath, 'about') && !isPageEnabled('about')) return;
+      items.push({
+        name: objName,
+        path: objPath,
+        icon: value.icon || '',
+        target: value.target || '',
+        children: normalizeChildren(value.children)
+      });
+      return;
+    }
+
+    if (typeof value !== 'string') return;
+    if (pathLooksLike(value, 'moments') && !isPageEnabled('moments')) return;
+    if (pathLooksLike(value, 'links') && !isPageEnabled('links')) return;
+    if (pathLooksLike(value, 'about') && !isPageEnabled('about')) return;
+
+    var label = __('menu.' + key);
+    items.push({
+      name: label === 'menu.' + key ? key : label,
+      path: value
+    });
+  });
+
+  return items;
+}
+
+var menuItems = normalizeMenu(theme.menu);
+var mobileMenu = theme.menu || {};
+var mobileCount = site.posts ? site.posts.length : 0;
+%>
+<header class="joe_header">
+  <div class="joe_header__above fixed">
+    <div class="joe_container joe_header_container">
+      <i class="joe-font joe-icon-caidan joe_header__above-slideicon" aria-hidden="true"></i>
+      <% if (showLogo) { %>
+        <a class="joe_header__above-logo" href="<%= url_for('/') %>" title="<%= config.title %>">
+          <img
+            style="border-radius: <%= logoRadius %>;"
+            src="<%= url_for(logoSrc) %>"
+            alt="<%= config.title %>"
+          />
+        </a>
+      <% } %>
+      <nav class="joe_header__above-nav active-shadow">
+        <% menuItems.forEach(function (item) { %>
+          <% if (item.children && item.children.length) { %>
+            <div class="joe_dropdown" trigger="hover" placement="60px">
+              <div class="joe_dropdown__link">
+                <a class="item" href="<%= url_for(item.path) %>"<% if (item.target) { %> target="<%= item.target %>" rel="noopener noreferrer"<% } %>><% if (item.icon) { %><i class="<%= item.icon %>"></i><% } %><%= item.name %></a>
+                <i class="joe-font joe-icon-arrow-down joe_dropdown__link-icon" style="color: var(--main)"></i>
+              </div>
+              <nav class="joe_dropdown__menu" style="top: 60px">
+                <% item.children.forEach(function (child) { %>
+                  <li>
+                    <a class="item" href="<%= url_for(child.path) %>"<% if (child.target) { %> target="<%= child.target %>" rel="noopener noreferrer"<% } %>><% if (child.icon) { %><i class="<%= child.icon %>"></i><% } %><%= child.name %></a>
+                  </li>
+                <% }) %>
+              </nav>
+            </div>
+          <% } else { %>
+            <a class="item" href="<%= url_for(item.path) %>"<% if (item.target) { %> target="<%= item.target %>" rel="noopener noreferrer"<% } %>><% if (item.icon) { %><i class="<%= item.icon %>"></i><% } %><%= item.name %></a>
+          <% } %>
+        <% }) %>
+      </nav>
+      <% if (brandSrc) { %>
+        <a class="joe_header__brand" href="<%= url_for('/') %>" title="<%= config.title %>">
+          <img
+            src="<%= url_for(brandSrc) %>"
+            alt="<%= config.title %>"
+            style="height: <%= brandHeight %>; max-width: <%= brandMaxWidth %>;"
+            decoding="async"
+          />
+        </a>
+      <% } %>
+      <div class="joe_header__above-search">
+        <% if (theme.search && theme.search.enable) { %>
+          <button type="button" class="submit joe_search__open" style="border-radius: 17px;" aria-label="<%= __('search') || '搜索' %>">
+            <i class="joe-font joe-icon-search"></i>
+          </button>
+        <% } %>
+        <div class="nav_login">
+          <a class="login_before" href="https://github.com/yuanxiu-duan" target="_blank" rel="noopener noreferrer" title="GitHub">
+            <i class="jiewen joe-icon-zhanghao"></i>
+          </a>
+        </div>
+      </div>
+      <% if (theme.search && theme.search.enable) { %>
+        <i class="joe-font joe-icon-search joe_header__above-searchicon joe_search__open" aria-label="<%= __('search') || '搜索' %>"></i>
+      <% } %>
+    </div>
+  </div>
+  <div class="joe_header__slideout">
+    <div class="joe_header__slideout-wrap">
+      <img width="100%" height="150" class="joe_header__slideout-image"
+        src="<%= url_for(authorConfig.bg || '/img/author_bg.jpg') %>" alt="侧边栏壁纸">
+      <div class="joe_header__slideout-author">
+        <img width="50" height="50" class="avatar"
+          src="<%= url_for(authorConfig.avatar || '/img/avatar.jpg') %>" alt="博主头像">
+        <div class="info">
+          <a class="link" href="<%= url_for('/') %>"><%= config.title %></a>
+          <% if (authorConfig.motto) { %><p class="motto joe_motto"><%= authorConfig.motto %></p><% } %>
+        </div>
+      </div>
+      <ul class="joe_header__slideout-count">
+        <li class="item">
+          <i class="joe-font joe-icon-danganguanli"></i>
+          <span>累计撰写 <strong><%= mobileCount %></strong> 篇文章</span>
+        </li>
+        <li class="item">
+          <i class="joe-font joe-icon-remen"></i>
+          <span>累计创建 <strong><%= site.tags ? site.tags.length : 0 %></strong> 个标签</span>
+        </li>
+      </ul>
+      <ul class="joe_header__slideout-menu panel-box">
+        <li>
+          <a class="link panel in" href="javascript:void(0)" rel="nofollow">
+            <span>栏目</span>
+            <i class="joe-font joe-icon-arrow-right"></i>
+          </a>
+          <ul class="slides panel-body panel-box panel-side-menu" style="display: block">
+            <% (Array.isArray(mobileMenu) ? mobileMenu : []).forEach(function (item) { %>
+              <% if (!item || item.enable === false || !item.name || !item.path) return; %>
+              <% if (item.children && item.children.length) { %>
+                <li>
+                  <div class="link panel">
+                    <a href="<%= url_for(item.path) %>"<% if (item.target) { %> target="<%= item.target %>" rel="noopener noreferrer"<% } %>><%= item.name %></a>
+                    <i class="joe-font joe-icon-arrow-right"></i>
+                  </div>
+                  <ul class="slides panel-body">
+                    <% item.children.forEach(function (child) { %>
+                      <% if (!child || child.enable === false || !child.name || !child.path) return; %>
+                      <li>
+                        <a class="link" href="<%= url_for(child.path) %>"<% if (child.target) { %> target="<%= child.target %>" rel="noopener noreferrer"<% } %>><%= child.name %></a>
+                      </li>
+                    <% }) %>
+                  </ul>
+                </li>
+              <% } else { %>
+                <li>
+                  <a class="link" href="<%= url_for(item.path) %>"<% if (item.target) { %> target="<%= item.target %>" rel="noopener noreferrer"<% } %>><%= item.name %></a>
+                </li>
+              <% } %>
+            <% }) %>
+          </ul>
+        </li>
+      </ul>
+    </div>
+  </div>
+  <div class="joe_header__mask"></div>
+</header>

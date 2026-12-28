@@ -1,0 +1,15 @@
+node_modules/
+public/
+.deploy_git/
+.hexo*
+db.json
+*.log
+npm-debug.log*
+.qa/
+.wrangler/
+.dev.vars
+.env
+.env.*
+
+# 旧 Halo 的原始导出与迁移中间产物不进入发布仓库
+data/

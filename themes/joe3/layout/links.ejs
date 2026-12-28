@@ -1,0 +1,69 @@
+<%
+var linksPage = (theme.pages && theme.pages.links) || {};
+var linksData = site.data && site.data.links ? site.data.links : [];
+var links = Array.isArray(linksData) ? linksData : [];
+var linksEmpty = linksPage.empty || '暂无友情链接。';
+%>
+<div class="joe_main">
+  <article class="joe_detail joe_friends">
+    <h1 class="joe_detail__title txt-shadow"><%= linksPage.title || page.title %></h1>
+    <article class="joe_detail__article animated fadeIn">
+      <h3>友链列表<span class="totals"> </span></h3>
+      <% if (links.length) { %>
+      <div class="links-group">
+        <h5><%= linksPage.group_slogan || '飞光飞光，劝尔一杯酒。' %></h5>
+        <ul class="joe_detail__friends evan-friends">
+          <% links.forEach(function (item) { %>
+          <li class="joe_detail__friends-item">
+            <a class="contain" href="<%= item.link || item.url %>" target="_blank" rel="noopener noreferrer" style="--fcolor:<%= item.color || '#fb6c28' %>;">
+              <div class="evan-f-left">
+                <div class="f-avatar">
+                  <% if (item.avatar) { %>
+                  <img width="40" height="40" class="avatar" src="<%= url_for(item.avatar) %>" alt="<%= item.name %>" loading="lazy">
+                  <% } %>
+                </div>
+              </div>
+              <div class="evan-f-right">
+                <span class="title" style="--fcolor:<%= item.color || '#fb6c28' %>;">
+                  <span class="sub-text" title="<%= item.name %>"><%= item.name %></span>
+                  <svg t="1658027717181" class="icon" viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg" p-id="25920" width="200" height="200">
+                    <path d="M0 0h1024v1024H0V0z" fill="#202425" opacity=".01" p-id="25921"></path>
+                    <path d="M989.866667 512c0 263.918933-213.947733 477.866667-477.866667 477.866667S34.133333 775.918933 34.133333 512 248.081067 34.133333 512 34.133333s477.866667 213.947733 477.866667 477.866667z" fill="#FF7744" p-id="25922"></path>
+                    <path d="M787.114667 339.285333a51.2 51.2 0 0 1 0 72.362667l-307.2 307.2a51.2 51.2 0 0 1-72.362667 0l-170.666667-170.666667a51.2 51.2 0 0 1 72.362667-72.362666L443.733333 610.235733l271.018667-271.018666a51.2 51.2 0 0 1 72.362667 0z" fill="#FFFFFF" p-id="25923"></path>
+                  </svg>
+                </span>
+                <% if (item.description) { %>
+                <div class="content">
+                  <div class="desc" title="<%= item.description %>"><%= item.description %></div>
+                </div>
+                <% } %>
+              </div>
+            </a>
+          </li>
+          <% }) %>
+        </ul>
+      </div>
+      <% } else { %>
+      <p class="joe_friends__empty"><%= linksEmpty %></p>
+      <% } %>
+    </article>
+    <article class="joe_detail__article animated fadeIn">
+      <h3>申请格式</h3>
+      <div class="link-requirement">
+        <p>
+          <div class="joe-message joe-message-info">
+            <em class="joe-message__title">&lt; 博客名称 + 博客地址 + 博客Logo + 博客简介 &gt;</em><br>
+            博客名称：<br>
+            博客地址：<br>
+            博客Logo：<br>
+            博客简介：<br>
+            (大家在评论中留言即可)
+          </div>
+        </p>
+      </div>
+    </article>
+  </article>
+</div>
+<% if (theme.aside && theme.aside.enable) { %>
+  <%- partial('_partial/aside') %>
+<% } %>

@@ -1,0 +1,200 @@
+# Joe3 主题站点配置（覆盖 themes/joe3/_config.yml）
+# 该文件会公开在仓库里，不要写入任何密钥。
+
+menu:
+  - name: 首页
+    path: /
+    icon: jiewen joe-icon-zuzhijiagou
+  - name: 主页
+    path: https://www.dyxa.top
+    target: _blank
+    icon: jiewen joe-icon-zuzhijiagou
+    children:
+      - name: 元修vps监控
+        path: https://vps.1006699.xyz/
+        target: _blank
+        icon: jiewen joe-icon-zuzhijiagou
+  - name: 开发
+    path: /categories/
+    icon: jiewen joe-icon-zuzhijiagou
+    children:
+      - name: JAVA开发
+        path: /categories/javakai-fa/
+      - name: 前端
+        path: /categories/qian-duan-kai-fa/
+        icon: jiewen joe-icon-zuzhijiagou
+      - name: PYTHON
+        path: /categories/pythonkai-fa/
+        icon: jiewen joe-icon-zuzhijiagou
+  - name: 飞牛NAS
+    path: /categories/nas/
+    icon: jiewen joe-icon-zuzhijiagou
+  - name: LINUX运维
+    path: /categories/linux/
+    icon: jiewen joe-icon-zuzhijiagou
+  - name: 友情链接
+    path: /links/
+    icon: jiewen joe-icon-zuzhijiagou
+
+pages:
+  moments:
+    enable: false
+    empty: 暂无动态。
+  links:
+    enable: true
+    title: 友情链接
+    empty: 暂无友情链接。
+  about:
+    enable: true
+
+categories:
+  title: 全部分类
+  type: card
+  enable_post_num: true
+
+tags:
+  title: 全部标签
+  type: card
+  enable_post_num: true
+
+aside:
+  enable: true
+  position: left
+  author: true
+  newest: true
+  newest_count: 5
+  tags: true
+  tag_limit: 30
+  categories: false
+  timelife: true
+  weather:
+    enable: false
+    token: ""
+
+author:
+  name: 元修
+  avatar: /upload/462d879c-da04-45bc-a417-069c144adc0f.png
+  description: ""
+  motto: ""
+  bg: /img/author_bg.jpg
+  bg_full: false
+  bg_position: center center
+  avatar_type: circle
+  enable_level: false
+  overview_type: A
+
+navbar:
+  show_logo: false
+  logo: /upload/462d879c-da04-45bc-a417-069c144adc0f.png
+  logo_radius: 50%
+  brand: ""
+  brand_height: 34px
+  brand_max_width: 240px
+
+home:
+  enable_post_thumbnail: true
+  lazyload_thumbnail: /img/lazy_thumbnail.jpg
+  solid_thumbnails:
+    - "#fb6c28"
+    - "#5b8ff9"
+    - "#5ad8a6"
+    - "#f6bd16"
+    - "#e8684a"
+    - "#6dc8ec"
+    - "#9270ca"
+    - "#ff9d4d"
+    - "#269a99"
+    - "#ff99c3"
+
+footer:
+  since: "2021"
+  icp: ""
+  icp_link: ""
+  police: ""
+  police_link: ""
+
+comments:
+  enable: false
+  waline:
+    serverURL: ""
+    locale: {}
+
+search:
+  enable: true
+  path: search.json
+
+toc:
+  enable: false
+  depth: 0
+
+related_posts:
+  enable: true
+  count: 3
+  title: 相关文章
+
+wordcount:
+  enable: true
+
+darkmode:
+  enable: true
+  default: light
+
+actions:
+  enable: true
+  back2top: true
+  back2top_smooth: true
+
+effects:
+  wow: true
+  animate: true
+  stars:
+    enable: false
+    count: 14
+    min_size: 16
+    max_size: 26
+    image: ""
+  side_chars:
+    enable: false
+    left: ""
+    right: ""
+
+mermaid:
+  enable: true
+  version: "10.9.1"
+
+code:
+  title: true
+  macdot: true
+  copy: true
+
+hitokoto:
+  enable: false
+  api: https://v1.hitokoto.cn
+
+music:
+  enable: false
+  api: ""
+  server: netease
+  type: playlist
+  id: ""
+  theme: "#fb6c28"
+  autoplay: false
+  volume: 0.7
+  loop: all
+
+pjax:
+  enable: false
+
+style:
+  mode_color_light: "#fb6c28"
+  mode_color_dark: "#9999ff"
+  container_max_width: 1320px
+  background_image: ""
+  background_image_dark: ""
+  background_size: cover
+  background_position: center center
+  background_attachment: fixed
+  background_overlay: "rgba(255,255,255,.55)"
+  background_overlay_dark: "rgba(0,0,0,.45)"
+  fonts:
+    enable: false

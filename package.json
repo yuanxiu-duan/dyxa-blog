@@ -1,0 +1,31 @@
+{
+  "name": "yuanxiu-blog",
+  "version": "1.0.0",
+  "private": true,
+  "description": "元修的 Hexo 博客，由 Halo 迁移，使用 Joe3 主题并部署到 Cloudflare Pages。",
+  "hexo": {
+    "version": "7.3.0"
+  },
+  "scripts": {
+    "clean": "hexo clean",
+    "build": "hexo generate",
+    "serve": "hexo server",
+    "dev": "hexo server"
+  },
+  "dependencies": {
+    "hexo": "^7.3.0",
+    "hexo-generator-archive": "^2.0.0",
+    "hexo-generator-category": "^2.0.0",
+    "hexo-generator-feed": "^3.0.0",
+    "hexo-generator-index": "^4.0.0",
+    "hexo-generator-tag": "^2.0.0",
+    "hexo-renderer-ejs": "^2.0.0",
+    "hexo-renderer-marked": "^6.3.0"
+  },
+  "devDependencies": {
+    "cheerio": "^1.0.0-rc.12",
+    "entities": "^4.5.0",
+    "hexo-util": "^3.3.0",
+    "js-yaml": "^4.1.0"
+  }
+}
