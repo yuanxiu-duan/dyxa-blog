@@ -86,4 +86,4 @@ data/halo/           旧 Halo 原始导出，仅本地保留，已被 .gitignore
 
 ## 域名与 HTTPS
 
-腾讯 EdgeOne 继续负责域名加速。切换时把站点源站改为 `https://dyxa-blog.pages.dev`（HTTPS，回源 Host 使用 `dyxa-blog.pages.dev`），待验证通过后再切换 DNS/CNAME 或 EdgeOne 的接入记录。Cloudflare Pages 自带的 `pages.dev` 证书可直接使用。具体 EdgeOne 侧操作由站长完成。
+腾讯 EdgeOne 继续负责域名加速，源站指向 Cloudflare Pages 生产环境（HTTPS，回源 Host 使用该 Pages 项目的生产域名），Cloudflare Pages 自带的证书可直接使用。具体 EdgeOne 侧操作由站长完成。
