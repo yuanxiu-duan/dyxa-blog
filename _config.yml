@@ -60,6 +60,7 @@ default_category: 默认分类
 category_map:
   EdgeOne: edgeone
   插件: cha-jian
+  建站: jian-zhan
   vpn: vpn
   openlist: openlist
   docker: docker
@@ -73,6 +74,9 @@ category_map:
   默认分类: default
 tag_map:
   EdgeOne: edgeone
+  Hexo: hexo
+  Cloudflare: cloudflare
+  GitHub: github
   缓存: huancun
   TLS: tls
   CDN: cdn

@@ -3,7 +3,7 @@
 由原来的 Halo 站点迁移而来的静态博客：**Hexo 7 + Joe3 主题 + GitHub 仓库 + Cloudflare Pages**。
  
 - 域名：<https://blog.dyxa.top>
-- 文章：84 篇；样式：Joe3（保留首页左栏、橙色导航、友链页与文章卡片等原站外观）
+- 文章：85 篇；样式：Joe3（保留首页左栏、橙色导航、友链页与文章卡片等原站外观）
 
 ## 日常写作
 
@@ -14,9 +14,9 @@
 title: 文章标题
 date: 2026-12-28 15:30:00
 categories:
-  - 运维
+  - linux运维
 tags:
-  - linux
+  - 运维
 cover: /upload/zhuye2.jpg
 ---
 
@@ -24,7 +24,7 @@ cover: /upload/zhuye2.jpg
 ```
 
 - 封面不写时不会自动套图；旧站文章迁移时已写入 `cover: /upload/zhuye2.jpg`。
-- 分类请写中文名（`运维`、`前端开发` 等），`_config.yml` 的 `category_map` 会生成原来的英文 URL。
+- 分类请写中文名（如 `linux运维`、`前端开发`、`建站` 等）。使用新的分类或标签名时，同时把英文 slug 加进 `_config.yml` 的 `category_map` / `tag_map`，这样生成的 URL 才是预期格式。
 - 图片放到 `source/upload/`，正文用 `/upload/xxx.png` 引用。
 - 保存后本地运行 `npm run build` 会生成到 `public/`，再 `git push` 即自动发布。**不需要把 `public/` 提交进仓库**。
 
@@ -62,7 +62,7 @@ npm run serve      # 本地预览 http://localhost:4000
 ## 目录说明
 
 ```text
-source/_posts/       84 篇迁移后的文章（JSON 导出转换来的 HTML 文章也在这里）
+source/_posts/       85 篇文章（84 篇由 Halo 迁移，另含迁移后新写的文章）
 source/links/        友链页
 source/about/        关于页
 source/upload/       文章与页面用到的图片、视频
