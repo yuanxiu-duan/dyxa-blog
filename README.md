@@ -3,7 +3,7 @@
 由原来的 Halo 站点迁移而来的静态博客：**Hexo 7 + Joe3 主题 + GitHub 仓库 + Cloudflare Pages**。
  
 - 域名：<https://blog.dyxa.top>
-- 文章：85 篇；样式：Joe3（保留首页左栏、橙色导航、友链页与文章卡片等原站外观）
+- 文章：86 篇；样式：Joe3（保留首页左栏、橙色导航、友链页与文章卡片等原站外观）
 
 ## 日常写作
 
@@ -62,7 +62,7 @@ npm run serve      # 本地预览 http://localhost:4000
 ## 目录说明
 
 ```text
-source/_posts/       85 篇文章（84 篇由 Halo 迁移，另含迁移后新写的文章）
+source/_posts/       86 篇文章（84 篇由 Halo 迁移，2 篇迁移后新写）
 source/links/        友链页
 source/about/        关于页
 source/upload/       文章与页面用到的图片、视频

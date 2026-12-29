@@ -61,6 +61,7 @@ category_map:
   EdgeOne: edgeone
   插件: cha-jian
   建站: jian-zhan
+  微服务: wei-fu-wu
   vpn: vpn
   openlist: openlist
   docker: docker
@@ -106,6 +107,11 @@ tag_map:
   nginx: nginx
   doris: doris
   RuoYi架构: ruoyi架构
+  Nacos: nacos
+  Spring Cloud Alibaba: spring-cloud-alibaba
+  NAT: nat
+  微服务: wei-fu-wu
+  负载均衡: fu-zai-jun-heng
 
 per_page: 10
 pagination_dir: page
